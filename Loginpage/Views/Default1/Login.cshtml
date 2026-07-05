@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+<link rel="stylesheet" href="~/Content/login.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <i class="fa fa-user-circle user-icon"></i>
+        </div>
+
+        @using (Html.BeginForm("Login", "Default1", FormMethod.Post))
+{
+            <div>
+                <label>👤 Username:</label>
+                @Html.TextBox("username", null, new { @class = "form-control" })
+            </div>
+            <div>
+                <label>🔒 Password:</label>
+                @Html.Password("password", null, new { @class = "form-control" })
+            </div>
+            <br />
+            <button type="submit" class="btn-login">🔓 Login</button>
+}
+
+        @if (ViewBag.Error != null)
+        {
+            <p style="color:red">@ViewBag.Error</p>
+        }
+    </div>
+</div>
